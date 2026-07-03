@@ -648,6 +648,44 @@ html.dark .post-card {
 }
 
 /* ══════════════════════════════════════════════════════════════
+   ARTICLE FAQ (F4) — cards mirror the /blog index .post-card family
+   ══════════════════════════════════════════════════════════════ */
+
+.article-faq {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--bdr-s);
+}
+.article-faq h2 { margin-top: 0; }
+.article-faq__item {
+  background: rgba(194,212,234,0.4);
+  background: color-mix(in srgb, var(--card) 40%, transparent);
+  border: 1px solid var(--bdr);
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, transparent, #DA1A16, #E8430B, #EC6A04, transparent) 1 0 0 0;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+html.dark .article-faq__item {
+  background: rgba(13,24,48,0.4);
+  background: color-mix(in srgb, var(--card) 40%, transparent);
+}
+.article-faq__item:hover {
+  border-color: var(--bdr-s);
+  background: var(--card-feat);
+  box-shadow: 0 4px 20px rgba(232,67,11,0.08);
+}
+/* Question — the leading <p><strong>; bumped to 1.1rem, tight to its answer */
+.article-faq__item p:first-child {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+/* F1 fold-in: answer <p>s split on blank lines get real inter-paragraph rhythm */
+.article-faq__item p { margin-bottom: 1rem; }
+.article-faq__item p:last-child { margin-bottom: 0; }
+
+/* ══════════════════════════════════════════════════════════════
    BLOG FOOTER
    ══════════════════════════════════════════════════════════════ */
 
@@ -712,4 +750,5 @@ html.dark .post-card {
   .section--tight { padding-top: 1.5rem; padding-bottom: 3rem; }
   .post-grid { grid-template-columns: 1fr; }
   .article-frame { width: 95%; }
+  .article-faq__item { padding: 1.25rem; }
 }
