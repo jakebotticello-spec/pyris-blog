@@ -4,6 +4,28 @@ slug: "ai-oversight-register-drift"
 description: "AI drift is the fast version of a problem every business already has: things go out of true while the documentation doesn't. The two-page oversight register that catches both — before it costs you."
 date: "2026-06-12"
 icon: "content_paste_search"
+faq:
+  - q: "What is AI drift?"
+    a: |
+      AI drift is the gradual, usually unnoticed divergence between how your business actually works and what your AI agent still thinks it knows. Nothing crashes and no error pops — the agent just gets a little more wrong every month, confidently, because it's anchored to a snapshot of the business from the day you set it up. By the time a client notices, the wrong has been compounding for two quarters.
+  - q: "What causes AI agents to become inaccurate over time?"
+    a: |
+      Stale instructions. Your processes evolve, your pricing changes, people leave, offerings shift — and the agent doesn't read your Slack or notice any of it. It keeps running the old playbook accurately and confidently while the business moves on. AI drift isn't a new problem; it's an old institutional-memory problem that got faster. A human running a stale process eventually gets a weird feeling and asks someone. An agent makes the same mistake every time, at full speed, feeding into other agents' inputs.
+  - q: "What is an AI oversight register?"
+    a: |
+      An AI oversight register is a two-page living document that anchors every AI tool in your business to the process that governs it. It's a four-column table: the agent/tool, who uses it, which SOP governs it, and how it's checked. It's deliberately unglamorous — no GRC platform, no AI governance department — but it has to be written down, because keeping it in your head is the exact mechanism by which drift wins.
+  - q: "How do I prevent AI drift?"
+    a: |
+      Two standing habits. The *same-day rule*: when an SOP changes, every agent that depends on it gets updated the same day — no backlog, or you've forked reality. The *seasonal climb*: a quarterly review where each agent's outputs get sampled against the *current* process definition, not the one it was born with. Add a dead-simple way for the people using the agents daily to flag "this doesn't feel right," and you catch drift in weeks instead of quarters.
+  - q: "How often should I review my AI agents?"
+    a: |
+      Quarterly is right for most small businesses — a scheduled review where you sample each agent's outputs against the current SOP. But high-stakes, client-facing outputs get checked *every time*, not on a schedule. The point isn't to review everything, which defeats the leverage; it's to decide in advance what gets looked at, how often, and by whom, so "we'll keep an eye on it" becomes an actual recurring calendar hold with a name on it.
+  - q: "Do small businesses need AI governance?"
+    a: |
+      Yes, but not the enterprise version. A fifteen-person service business doesn't need a compliance department or a GRC platform — it needs a two-page register and a recurring calendar hold. That's the right tool for the actual problem. We'll talk you out of the expensive version: use the right tool instead of the most impressive one.
+  - q: "What's the difference between slow drift and fast AI drift?"
+    a: |
+      Slow drift is the business itself going out of true — SOPs, offerings, and tribal knowledge quietly becoming outdated. It's as old as the second employee. Fast drift is the AI version: an agent anchored to a snapshot, running the old playbook confidently and silently. The dangerous part is that an AI agent is a *drift amplifier* for the slow kind — when a stale SOP gets executed by an agent instead of a human, the same root cause gets weaponized: fast, unbounded, confident, and silent until a client asks a question the agent answers wrong for the twelfth time.
 ---
 
 There's a failure mode in AI that nobody warns you about at the demo, because it doesn't look like a failure. Nothing crashes. No error pops. The agent you set up last spring is still running, still confident, still spitting out answers in the same tone it always has. It's just… a little more wrong every month. And by the time a client notices, the wrong has been compounding for two quarters.
@@ -133,7 +155,7 @@ That's it. That's the document that keeps your agents — and your business — 
 
 If you'd rather not build and run the loop solo, this is exactly what we do at Pyris: the readiness audit, the benchmarks, the register, and the build itself — custom AI agents and automations wired into your actual workflows, under a governance layer that keeps the whole thing honest as your business keeps moving. Not tool recommendations. Built systems, governed properly, drift-checked every season.
 
-**[Take our AI Readiness Assessment](https://pyrisconsulting.com/audit/ai-readiness)** to see where your governance actually stands, or **[book a free discovery call](https://pyrisconsulting.com/#cyris)** — 20 minutes, no pitch deck, no pressure. Bring us the chaos, the half-built treehouse, or the pile of agents nobody's checked since spring. We've seen all three.
+**[Take our AI Readiness Assessment](https://pyrisconsulting.com/audit/ai-readiness)** to see where your governance actually stands, or **[book a no-cost discovery call](https://pyrisconsulting.com/#cyris)** — 20 minutes, no pitch deck, no pressure. Bring us the chaos, the half-built treehouse, or the pile of agents nobody's checked since spring. We've seen all three.
 
 ---
 

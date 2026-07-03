@@ -4,6 +4,28 @@ slug: "build-log-1-cypher-auxiliary-brain"
 description: "Pyris Build Log Entry: A look behind the curtain at Cypher — the institutional-memory system we're building, why it surfaces patterns instead of making decisions, and the node-map that came out of it."
 date: "2026-06-14"
 icon: "integration_instructions"
+faq:
+  - q: "What is an institutional memory system?"
+    a: |
+      An institutional memory system is software that preserves *why* a company made its decisions — the reasoning, debates, and dead ends — not just the documents and data it produced. Most companies don't have a data problem; they have a memory problem. The data is all in the Slack threads and recorded calls. What's missing is the why, and the why walks out the door with the people who leave.
+  - q: "What happens to company knowledge when employees leave?"
+    a: |
+      Most of it is lost. The single most expensive thing a company owns is the accumulated reasoning of everyone who ever worked there — why you killed that product line, what the person who left actually knew, which objection kept coming up in sales three years ago — and it's systematically, structurally thrown away. Knowledge management tools store the *what*. They almost never capture the *why*, which is the part that's actually expensive to lose.
+  - q: "What's the difference between knowledge management and institutional memory?"
+    a: |
+      Knowledge management stores the *what* — the finished document, the filed record, the search result. Institutional memory preserves the *why* — the reasoning behind the decision, who pushed back, what you were afraid of. A knowledge base can tell you what you decided. It usually can't tell you why, and the why is what you actually need when you're about to make the same call again.
+  - q: "Can AI find patterns a human can't see in a business?"
+    a: |
+      Yes — because no single person in a company can see across every silo, but a system reading the entire corpus can. Every human lives in one silo; no one reads everything, knows everything, and sees across all of it at once. A roaming AI layer whose only job is to wander the full history looking for connections can surface the thing nobody thought to ask about: *these three problems you're treating as separate are actually one problem — did you notice?* That's the cross-silo insight companies pay strategy consultants millions for, once.
+  - q: "Should AI make decisions for your business?"
+    a: |
+      No. AI should surface patterns to the humans who decide, and stop there — it should never approve, rule, or take accountability for a call. That's not a safety feature bolted on afterward; it's the entire reason a system like this is safe to let into a business. An advisor that never takes the wheel. The org's accountability stays exactly where it legally and culturally has to. Most of the industry is racing the other way, toward AI that decides, because deciding demos better. We're going the other direction on purpose.
+  - q: "What is Cypher by Pyris Consulting?"
+    a: |
+      Cypher is an institutional auxiliary brain built by Pyris Consulting — a system that preserves a company's reasoning verbatim, answers questions about its own history with citations, roams the full corpus to surface patterns nobody queried for, and learns what each role needs surfaced. Vault, librarian, consultant, and chief of staff in one brain. It's early and honest about being early, but the architecture is live and the node-map is a real render of a real corpus: 8,288 nodes and 49,078 connections.
+  - q: "Why should a consultancy build its own tools before selling them?"
+    a: |
+      Because being your own first hard test case is the most honest way to know a system works. We build serious systems for clients, and we build them for ourselves first, on purpose — Cypher holds the reasoning behind everything we've built and flags when one of our own agents is about to drift onto a stale instruction. If we won't run it on our own business, we have no business selling it to yours.
 ---
 
 *Most of what we publish here is educational — how to scale operations, [how to implement AI](/blog/how-to-implement-ai-in-small-business/) without joining the failure pile, how to keep your systems from drifting. This is different. This is a build log: an honest look at what we're actually building in the workshop, why, and what we're learning. We build serious systems for our clients, and we build them for ourselves first. This is one of the ones we're building for ourselves.*
