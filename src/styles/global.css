@@ -656,7 +656,7 @@ html.dark .post-card {
   padding-top: 2.5rem;
   border-top: 1px solid var(--bdr-s);
 }
-.article-faq h2 { margin-top: 0; }
+.article-faq h2 { margin-top: 0; color: var(--a1); }
 .article-faq__item {
   background: rgba(194,212,234,0.4);
   background: color-mix(in srgb, var(--card) 40%, transparent);
@@ -681,6 +681,9 @@ html.dark .article-faq__item {
   font-size: 1.1rem;
   margin-bottom: 0.5rem;
 }
+/* Question bold → max-contrast heading token (flips near-white/dark-ink per mode);
+   scoped to the leading <p>'s <strong> only, no answer bleed */
+.article-faq__item p:first-child strong { color: var(--h); }
 /* F1 fold-in: answer <p>s split on blank lines get real inter-paragraph rhythm */
 .article-faq__item p { margin-bottom: 1rem; }
 .article-faq__item p:last-child { margin-bottom: 0; }
