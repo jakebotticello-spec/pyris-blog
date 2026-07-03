@@ -656,7 +656,7 @@ html.dark .post-card {
   padding-top: 2.5rem;
   border-top: 1px solid var(--bdr-s);
 }
-.article-faq h2 { margin-top: 0; color: var(--a1); }
+.article-faq h2 { margin-top: 0; color: var(--a3); }
 .article-faq__item {
   background: rgba(194,212,234,0.4);
   background: color-mix(in srgb, var(--card) 40%, transparent);
