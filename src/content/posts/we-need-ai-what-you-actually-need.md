@@ -4,6 +4,28 @@ slug: "we-need-ai-what-you-actually-need"
 description: "\"We need AI\" is a panic, not a plan. The businesses winning with AI didn't buy AI — they fixed a workflow that happened to need automation. Here's how to tell the difference before you spend a dollar."
 date: "2026-06-14"
 icon: "inventory"
+faq:
+  - q: "Why do most AI projects fail?"
+    a: |
+      Most AI projects fail because they start from the tool instead of the problem. "We need AI" names a tool before anyone's named a problem — so the tool gets bolted onto a process nobody examined, delivers no measurable impact, and gets quietly abandoned before renewal. The technology didn't fail. The sentence did. Roughly 95% of enterprise AI pilots end up exactly there.
+  - q: "What's the difference between AI and automation?"
+    a: |
+      Automation makes a defined, repeatable process run without a human pushing every button — the invoice that goes out on its own, the follow-up that triggers on a form submission, the report that builds itself on a schedule. AI is the subset of tools that handle the work automation *can't* define cleanly in advance — drafting, reasoning, pattern recognition, handling variation. Automation is where the biggest immediate wins live, and it's boring, which is why nobody's tweeting about it. AI is overkill — and often worse — for work plain automation already handles.
+  - q: "Does my small business actually need AI?"
+    a: |
+      Probably not the way the panic implies. You don't need AI — you need a specific workflow to stop costing you so much, and *some* of those workflows happen to need automation to fix them. Start from the expensive workflow, not the tool. Frequently the best fix isn't AI at all: it's a process change, a cleaner handoff, or a single source of truth that didn't require a subscription.
+  - q: "How do I know whether I need AI or automation?"
+    a: |
+      Ask why the workflow is expensive: is it the process, or the volume? If the process itself is broken — unclear, undocumented, no owner — no tool fixes it, because tools automate what's there and chaos automated is just faster chaos. Fix the process first. If the process is sound but the *volume* is crushing you — the same task, done correctly, just too many times for humans to keep up — that's where automation, and sometimes AI specifically, earns its keep. Most "we need AI" panics are volume problems wearing a complexity costume.
+  - q: "Will AI fix a broken business process?"
+    a: |
+      No — it makes a broken process faster. AI bolted onto a broken process doesn't fix the process; it automates it. If your onboarding is a mess, AI gives you a faster, more confident mess at higher volume. You've bought an escalator going the wrong direction. Fix the process first, then decide whether it's worth automating.
+  - q: "What questions should I ask before buying an AI tool?"
+    a: |
+      Three: (1) What is the single most expensive way our work currently moves — in hours, errors, delays, or deals lost? (2) Why is it expensive — the process, or the volume? (3) What would "fixed" measurably look like — turnaround from six days to one, rework from 20% to under 5%? Answer those three honestly and the right move names itself. Sometimes it's AI. Often it's something simpler. Occasionally it's nothing.
+  - q: "What did companies that succeeded with AI actually do differently?"
+    a: |
+      They started from the work, not the tool. McKinsey found high performers were nearly three times as likely to have fundamentally redesigned their workflows before or during AI adoption — they fixed how the work moved and brought AI in as one component of a redesigned process. They bought a solution to a named problem; the AI was an ingredient, not the meal. The gap between the winners and the abandonment pile isn't budget or model quality. It's whether they started from the problem or the tool.
 ---
 
 Somewhere in the last year, "we need AI" became a thing business owners say to themselves at 11pm. A competitor mentioned it on a podcast. A board member asked what your AI strategy is. LinkedIn is wall-to-wall with people who've apparently automated their entire company and now work four hours a week from a beach. And so the sentence forms: "*we need AI."*
@@ -91,7 +113,7 @@ That's the difference between the 5% and the 95%. Not the AI. The sentence.
 
 If you'd rather have someone run that diagnosis with you — find the expensive workflows, decide what actually needs automating, and build the right tool wired into how you really work — that's exactly what we do at Pyris. We start from your work, not from a product we're trying to sell you. Sometimes the answer is a custom AI agent. Sometimes it's an automation with no AI in it at all. Either way, you'll know the number it's supposed to move, and whether it moved — and once it's running, [a two-page oversight register](/blog/ai-oversight-register-drift/) keeps it honest as your business keeps changing.
 
-**[Take our AI Readiness Assessment](https://pyrisconsulting.com/audit/ai-readiness)** for an honest read on where you stand, or **[book a free discovery call](https://pyrisconsulting.com/#cyris)** — 20 minutes, no pitch deck, no pressure. Bring us the panic; we'll help you turn it into a plan.
+**[Take our AI Readiness Assessment](https://pyrisconsulting.com/audit/ai-readiness)** for an honest read on where you stand, or **[book a no-cost discovery call](https://pyrisconsulting.com/#cyris)** — 20 minutes, no pitch deck, no pressure. Bring us the panic; we'll help you turn it into a plan.
 
 ---
 

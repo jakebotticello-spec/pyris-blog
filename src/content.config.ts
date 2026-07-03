@@ -7,9 +7,9 @@ const posts = defineCollection({
     title: z.string(),
     slug: z.string(),          // now a normal schema field (not reserved in Astro 6)
     description: z.string(),
-    date: z.string(),          // "YYYY-MM-DD" string — matches live file format
+    date: z.preprocess(v => v instanceof Date ? v.toISOString().slice(0, 10) : v, z.string()),
     icon: z.string(),          // Material Icons name, e.g. "inventory"
-    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+    faq: z.array(z.object({ q: z.string(), a: z.string().transform(s => s.trim()) })).optional(),
   }),
 });
 

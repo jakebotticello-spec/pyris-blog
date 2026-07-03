@@ -41,11 +41,13 @@ const faqSchema = faq && faq.length > 0 ? {
     acceptedAnswer: { '@type': 'Answer', text: item.a },
   })),
 } : null;
+
+const safeJson = (o: unknown) => JSON.stringify(o).replace(/<\/script>/gi, '<\\/script>');
 ---
 
 <Base title={`${title} — From the Forge`} description={description} showForgeLink={true}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(blogPosting)} />
-  {faqSchema && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />}
+  <script type="application/ld+json" slot="head" set:html={safeJson(blogPosting)} />
+  {faqSchema && <script type="application/ld+json" slot="head" set:html={safeJson(faqSchema)} />}
   <div class="article-frame">
     <div class="blog-meta__row">
       <div class="blog-meta__left">
@@ -58,5 +60,17 @@ const faqSchema = faq && faq.length > 0 ? {
     <p class="article-description">{description}</p>
     <hr />
     <slot />
+    {faq && faq.length > 0 && (
+      <section class="article-faq">
+        <h2>Frequently Asked Questions</h2>
+        {faq.map(item => (
+          <div class="article-faq__item">
+            <p><strong>{item.q}</strong></p>
+            {/* answer <p> spacing handled in the F4 FAQ styling pass */}
+            {item.a.split(/\n\n+/).map(p => <p>{p}</p>)}
+          </div>
+        ))}
+      </section>
+    )}
   </div>
 </Base>

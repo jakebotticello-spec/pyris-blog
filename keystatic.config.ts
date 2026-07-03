@@ -37,6 +37,16 @@ export default config({
         description: fields.text({ label: 'Description', multiline: true }),
         date: fields.date({ label: 'Date' }),
         icon: fields.text({ label: 'Icon (Material Icons name)' }),
+        faq: fields.array(
+          fields.object({
+            q: fields.text({ label: 'Question' }),
+            a: fields.text({ label: 'Answer', multiline: true }),
+          }),
+          // itemLabel receives only the current item's props in @keystatic/core@0.5.50 —
+          // no index arg, no props.index. Returning a falsy value here lets Keystatic's
+          // own fallback (`Item ${index + 1}`) number items positionally instead.
+          { label: 'FAQ', itemLabel: (props) => props.fields.q.value || undefined }
+        ),
         content: mdBody,
       },
     }),
