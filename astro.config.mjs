@@ -13,8 +13,8 @@ import sitemap from '@astrojs/sitemap';
 // level (before Astro's pipeline) lets us normalise the URL and proxy to the
 // Keystatic handler directly, bypassing the broken SSR path entirely.
 //
-// github-mode (S51) — two additions, both dev-only (prod uses the real
-// @keystatic/astro route, which already does both):
+// github-mode (S51) — three additions, all dev-only (prod uses the real
+// @keystatic/astro route + serves the admin at the deploy root already):
 // 1. Credential injection: the generic handler falls back to process.env for
 //    clientId/clientSecret/secret, but Vite exposes .env values via
 //    import.meta.env only — so .env is loaded into process.env with Node's
@@ -29,6 +29,13 @@ import sitemap from '@astrojs/sitemap';
 //    not a plain object. Headers are normalised across all three shapes the
 //    handler can produce — tuple array, Headers instance, plain object — so
 //    Location and repeated Set-Cookie headers survive.
+// 3. Root-serve of the admin page: the injected admin route matches at the
+//    base-less root /keystatic only (like prod), but Astro's dev base guard
+//    404s HTML navigations outside /blog before routing — and Keystatic's
+//    client router hardcodes /keystatic, so the based URL can't work either.
+//    A middleware unshifted at listen time (in front of the guard) prefixes
+//    /keystatic* with /blog; the guard strips it back off and the request
+//    lands on the admin route with the browser URL still at root.
 /** @returns {import('vite').Plugin} */
 function keystatiBaseFixPlugin() {
   return {
@@ -36,6 +43,31 @@ function keystatiBaseFixPlugin() {
     enforce: 'pre',
     configureServer(server) {
       let handler = null;
+
+      // Root-serve of the admin page (github-mode #3). Astro's dev base
+      // guard 404s HTML navigations outside /blog, and it is unshifted onto
+      // the FRONT of the middleware stack after all plugin configureServer
+      // hooks run (vite-plugin-astro-server post-hook) — so a normally
+      // registered middleware can never run before it. Unshifting at listen
+      // time lands in front of the guard. Prefixing /keystatic* with /blog
+      // satisfies the guard, which strips the base straight back off — the
+      // injected admin route matches at the base-less root (like prod) and
+      // the browser URL stays /keystatic, which Keystatic's client router
+      // requires (it hardcodes stripping ^/keystatic from pathname).
+      const rootServeKeystatic = (req, res, next) => {
+        if (/^\/keystatic(\/|$)/.test(req.url ?? '')) {
+          req.url = '/blog' + req.url;
+        }
+        next();
+      };
+      const mountRootServe = () => {
+        server.middlewares.stack.unshift({ route: '', handle: rootServeKeystatic });
+      };
+      if (server.httpServer) {
+        server.httpServer.once('listening', mountRootServe);
+      } else {
+        mountRootServe();
+      }
 
       server.middlewares.use(async (req, res, next) => {
         const rawUrl = req.url ?? '';
