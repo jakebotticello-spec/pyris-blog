@@ -60,6 +60,21 @@ function keystatiBaseFixPlugin() {
       // fetch()-driven API calls pass the guard because they don't send
       // text/html.
       const rootServeKeystatic = (req, res, next) => {
+        // S52 Nit-5: the admin now lives at root /keystatic (Option A). A stale
+        // /blog/keystatic bookmark / muscle-memory path still serves the shell
+        // (it's inside base → guard passes → strips /blog → matches the root
+        // admin route) but Keystatic's client router hardcodes stripping
+        // ^/keystatic and white-screens under /blog. 302 it to the /keystatic
+        // equivalent, preserving any subpath + query, before the rewrite below
+        // would see it. Disjoint from that rewrite (which matches /keystatic*,
+        // not /blog/keystatic*) and from /blog/api/keystatic* (starts /blog/api).
+        // dev-only: inside configureServer; prod uses @keystatic/astro's route.
+        if (/^\/blog\/keystatic(?:[/?]|$)/.test(req.url ?? '')) {
+          res.statusCode = 302;
+          res.setHeader('Location', req.url.slice('/blog'.length));
+          res.end();
+          return;
+        }
         if (/^\/(?:api\/)?keystatic(?:[/?]|$)/.test(req.url ?? '')) {
           req.url = '/blog' + req.url;
         }
