@@ -54,8 +54,13 @@ function keystatiBaseFixPlugin() {
       // injected admin route matches at the base-less root (like prod) and
       // the browser URL stays /keystatic, which Keystatic's client router
       // requires (it hardcodes stripping ^/keystatic from pathname).
+      // Covers /api/keystatic* too: the login button and the GitHub OAuth
+      // callback are full-page navigations (Accept: text/html), so the base
+      // guard would 404 them before the API middleware below ever runs —
+      // fetch()-driven API calls pass the guard because they don't send
+      // text/html.
       const rootServeKeystatic = (req, res, next) => {
-        if (/^\/keystatic(\/|$)/.test(req.url ?? '')) {
+        if (/^\/(?:api\/)?keystatic(?:[/?]|$)/.test(req.url ?? '')) {
           req.url = '/blog' + req.url;
         }
         next();
