@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import path from 'node:path';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import vercel from '@astrojs/vercel';
@@ -11,6 +12,23 @@ import sitemap from '@astrojs/sitemap';
 // getParams() regex never matches → 404. Intercepting at the Vite middleware
 // level (before Astro's pipeline) lets us normalise the URL and proxy to the
 // Keystatic handler directly, bypassing the broken SSR path entirely.
+//
+// github-mode (S51) — two additions, both dev-only (prod uses the real
+// @keystatic/astro route, which already does both):
+// 1. Credential injection: the generic handler falls back to process.env for
+//    clientId/clientSecret/secret, but Vite exposes .env values via
+//    import.meta.env only — so .env is loaded into process.env with Node's
+//    built-in process.loadEnvFile() (vite's loadEnv isn't importable here —
+//    vite is nested under node_modules/astro, not a direct dependency) and
+//    the three server-side vars are passed explicitly (values stay in
+//    memory, never logged), mirroring @keystatic/astro's own handler.
+//    Without this the handler thinks credentials are missing and redirects
+//    every github route to /keystatic/setup.
+// 2. Header normalization: the github/oauth routes return headers as an
+//    array of tuples (redirect() → [['Location', ...], ['Set-Cookie', ...]]),
+//    not a plain object. Headers are normalised across all three shapes the
+//    handler can produce — tuple array, Headers instance, plain object — so
+//    Location and repeated Set-Cookie headers survive.
 /** @returns {import('vite').Plugin} */
 function keystatiBaseFixPlugin() {
   return {
@@ -27,7 +45,20 @@ function keystatiBaseFixPlugin() {
           if (!handler) {
             const mod = await server.ssrLoadModule('@keystatic/core/api/generic');
             const cfgMod = await server.ssrLoadModule('/keystatic.config.ts');
-            handler = mod.makeGenericAPIRouteHandler({ config: cfgMod.default });
+            try {
+              process.loadEnvFile(path.join(server.config.root, '.env'));
+            } catch {
+              // .env missing — handler falls back to its dev setup screen
+            }
+            handler = mod.makeGenericAPIRouteHandler(
+              {
+                config: cfgMod.default,
+                clientId: process.env.KEYSTATIC_GITHUB_CLIENT_ID,
+                clientSecret: process.env.KEYSTATIC_GITHUB_CLIENT_SECRET,
+                secret: process.env.KEYSTATIC_SECRET,
+              },
+              { slugEnvName: 'PUBLIC_KEYSTATIC_GITHUB_APP_SLUG' },
+            );
           }
 
           // Strip /blog prefix so Keystatic's getParams() sees /api/keystatic/...
@@ -62,10 +93,32 @@ function keystatiBaseFixPlugin() {
           );
 
           res.statusCode = status;
+          // Normalise headers (tuple array | Headers instance | plain object)
+          // into name → [values] — see comment block above (github-mode #2).
+          const headerMap = new Map();
           if (resHeaders && typeof resHeaders === 'object') {
-            for (const [k, v] of Object.entries(resHeaders)) {
-              if (v != null) res.setHeader(k, v);
+            if (Array.isArray(resHeaders)) {
+              for (const [k, v] of resHeaders) {
+                const key = k.toLowerCase();
+                if (!headerMap.has(key)) headerMap.set(key, []);
+                headerMap.get(key).push(v);
+              }
+            } else if (typeof resHeaders.entries === 'function') {
+              for (const [k, v] of resHeaders.entries()) {
+                headerMap.set(k.toLowerCase(), [v]);
+              }
+              if (typeof resHeaders.getSetCookie === 'function') {
+                const setCookies = resHeaders.getSetCookie();
+                if (setCookies?.length) headerMap.set('set-cookie', [...setCookies]);
+              }
+            } else {
+              for (const [k, v] of Object.entries(resHeaders)) {
+                if (v != null) headerMap.set(k.toLowerCase(), [v]);
+              }
             }
+          }
+          for (const [k, vals] of headerMap) {
+            res.setHeader(k, vals.length === 1 ? vals[0] : vals);
           }
           // Normalise body (may be string, ReadableStream, ArrayBuffer, null…)
           if (!resBody) {

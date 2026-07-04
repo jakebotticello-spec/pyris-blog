@@ -18,7 +18,7 @@ const mdBody: any = {
 };
 
 export default config({
-  storage: { kind: 'local' },
+  storage: { kind: 'github', repo: 'jakebotticello-spec/pyris-blog' },
   collections: {
     posts: collection({
       label: 'Posts',
