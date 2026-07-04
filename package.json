@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "postbuild": "node scripts/post-build.mjs",
+    "validate:posts": "node scripts/validate-posts.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
