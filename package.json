@@ -3,10 +3,11 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "npm run validate:posts",
     "build": "astro build",
     "postbuild": "node scripts/post-build.mjs",
     "validate:posts": "node scripts/validate-posts.mjs",

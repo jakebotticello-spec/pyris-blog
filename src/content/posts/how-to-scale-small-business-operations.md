@@ -27,7 +27,7 @@ faq:
       tool, hoping the tool brings order. It doesn't; more than 60% of SMB tech
       adoptions fail because the tool doesn't fit a process that was never
       designed. The sequence that works: (1) map how the work actually flows,
-      (2) simplify and standardize it, (3) *then* build the tech around the
+      (2) simplify and standardize it, (3) then build the tech around the
       designed process. Audit, then design, then build.
   - q: What are the signs my operations are the problem, not my market?
     a: >
@@ -43,15 +43,15 @@ faq:
       architect?
     a: >
       A fractional COO is rented executive management — a senior operator who
-      *runs* your operations part-time, which means the operating system is
+      runs your operations part-time, which means the operating system is
       still a person, and it leaves when they leave. An operations architect
-      designs and builds the *system itself* and hands you back a business that
+      designs and builds the system itself and hands you back a business that
       runs independent of any one person. Plain version: a fractional COO runs
       your operations; an operations architect builds operations that run
       themselves.
   - q: When should I hire a fractional COO vs. build systems?
     a: >
-      Hire a fractional COO *after* the foundational systems exist — when
+      Hire a fractional COO after the foundational systems exist — when
       systems are already mature and leadership bandwidth is the real
       constraint, or you're navigating a complex transition that needs executive
       judgment. Build systems when the founder is the bottleneck, processes live
@@ -61,7 +61,7 @@ faq:
       that genuinely require ongoing judgment.
   - q: How do I map my business processes before buying software?
     a: >
-      You need three hours, a wall, and a commitment to mapping what *actually*
+      You need three hours, a wall, and a commitment to mapping what actually
       happens — not the investor version. List your core processes (most service
       businesses have five to eight), pick the most painful one, and walk it end
       to end capturing who does it, in what tool, what triggers each step, and
@@ -76,7 +76,7 @@ faq:
       the fix isn't "use fewer tools": QuickBooks data across 557,000 businesses
       found firms using eight or more integrated tools reported productivity
       gains at nearly double the rate of those using two or fewer. The
-      difference is one word — *integration*. A system is tools plus the
+      difference is one word — integration. A system is tools plus the
       designed process that connects them. The pile that makes things worse is
       the one assembled before the process existed.
   - q: What is the operational maturity ladder?

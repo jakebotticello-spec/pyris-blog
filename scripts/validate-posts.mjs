@@ -1,25 +1,50 @@
-// validate-posts.mjs · v1.0 · S53
+// validate-posts.mjs · v1.1 · S54
 // Pre-commit gate: opens every Keystatic post through the same doc-model parse
 // the editor runs on open (fromMarkdoc via content.reader.parse), failing loud
 // on any post that would white-screen the editor (e.g. S51 loose lists).
+// S54: count check -> EXPECTED_SLUGS set-equality (D3), wired as `prebuild` (D2)
+// so Vercel's `npm run build` fires it on every deploy — github-mode auto-commits
+// bypass local hooks, so the deploy path is the only gate that matters.
 
 import path from 'node:path';
 import { createReader } from '@keystatic/core/reader';
 import config from '../keystatic.config.ts';
 
-const EXPECTED_COUNT = 6;
+// The exact slug contract. Slug === filename (no rename layer, no redirects).
+// A post added intentionally: add its slug here. A slug RENAME is BANNED — a
+// rename orphans the live URL with no vercel.json redirect to catch it (JC fix
+// spec ruling #2). Set-equality below subsumes the old count check.
+const EXPECTED_SLUGS = new Set([
+  'ai-automation-small-business-problems',
+  'ai-oversight-register-drift',
+  'build-log-1-cypher-auxiliary-brain',
+  'how-to-implement-ai-in-small-business',
+  'how-to-scale-small-business-operations',
+  'we-need-ai-what-you-actually-need',
+]);
 const repoRoot = path.join(import.meta.dirname, '..');
 
 const reader = createReader(repoRoot, config);
 
 const slugs = await reader.collections.posts.list();
 
-if (slugs.length !== EXPECTED_COUNT) {
+const found = new Set(slugs);
+const missing = [...EXPECTED_SLUGS].filter((s) => !found.has(s));
+const extra = [...found].filter((s) => !EXPECTED_SLUGS.has(s));
+
+if (missing.length || extra.length) {
+  console.error(`\n✗ Post slug set does not match EXPECTED_SLUGS.`);
+  if (missing.length) {
+    console.error(`  Missing (expected on disk, not found): ${missing.join(', ')}`);
+  }
+  if (extra.length) {
+    console.error(`  Unexpected (found on disk, not expected): ${extra.join(', ')}`);
+  }
   console.error(
-    `\n✗ Expected ${EXPECTED_COUNT} posts, found ${slugs.length}. ` +
-    `Update EXPECTED_COUNT in scripts/validate-posts.mjs if this is intentional.`,
+    `\n  If a post was intentionally ADDED, add its slug to EXPECTED_SLUGS in\n` +
+    `  scripts/validate-posts.mjs. Slug RENAMES are BANNED — a rename orphans the\n` +
+    `  live URL with no redirect. See the JC fix spec ruling #2.`,
   );
-  console.error(`  Found: ${slugs.join(', ') || '(none)'}`);
   process.exit(1);
 }
 

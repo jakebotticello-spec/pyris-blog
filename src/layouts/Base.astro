@@ -9,6 +9,8 @@ interface Props {
 }
 
 const { title, description = 'Practitioner-written guides on scaling operations, implementing AI, and keeping systems from drifting.', showForgeLink = false } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -20,7 +22,18 @@ const { title, description = 'Practitioner-written guides on scaling operations,
     <title>{title}</title>
     <link rel="icon" type="image/png" sizes="64x64" href="/blog/assets/favicon-64.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/blog/assets/favicon-32.png" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / Twitter — text-only cards (og:image absent by design;
+         Jake hand-creates social images per post). -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Pyris Consulting" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
     <slot name="head" />
 
     <!-- Anti-FOUC: reads pyris-theme before stylesheet paints. Default = dark. -->

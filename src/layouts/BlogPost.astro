@@ -24,7 +24,7 @@ const blogPosting = {
   '@type': 'BlogPosting',
   headline: title,
   description,
-  datePublished: `${date}T00:00:00-04:00`,
+  datePublished: date,
   // literal apex — author identity lives on main site, does NOT flip at cutover
   author: { '@type': 'Person', name: 'Jake Botticello', url: 'https://pyrisconsulting.com/#about' },
   publisher: { '@type': 'Organization', name: 'Pyris Consulting' },
