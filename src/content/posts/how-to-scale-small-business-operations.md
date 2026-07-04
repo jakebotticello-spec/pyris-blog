@@ -72,17 +72,11 @@ The growing pains have a solution, but it isn't the one most owners reach for fi
 When growth stalls, most owners look outward first — pricing, marketing, competition. Fair instinct, usually wrong diagnosis. If any of these feel familiar, your operations are the bottleneck, and no amount of new leads will fix it:
 
 1. **Group texts are your project management system.** Client updates, team coordination, and fire drills all happen in the same scrolling thread, and finding last Tuesday's decision means scrolling past two hundred messages, three memes, and somebody's lunch order.
-
 2. **You are the single point of failure.** A team member's first move on any non-routine question is to ask you. Vacations are theoretical. Your phone is the company's central nervous system, and it has a do-not-disturb setting you've never once been brave enough to use.
-
 3. **Your SOPs live in someone's head.** Maybe yours, maybe your best employee's. Either way, the process isn't written anywhere, which means it can't be trained, delegated, audited, or improved — and it walks out the door when that person does.
-
 4. **Every client engagement is reinvented from scratch.** Onboarding, kickoff, delivery cadence, offboarding — none of it is standard, so quality depends entirely on who happens to be running it that week.
-
 5. **Revenue is up, profit is flat.** You're adding clients but the money disappears into overtime, rework, and the inefficiency tax of doing everything the hard way, twice.
-
 6. **You find out about problems from clients.** There's no internal signal that something slipped — no checkpoint, no status system — so the customer becomes your quality assurance department.
-
 7. **Hiring makes things worse before it makes them better.** New people take months to become useful because there's nothing to train them *on*. The knowledge transfer is you, talking, repeatedly.
 
 Count how many you nodded at. Three or more, and you don't have a growth problem — you have [a systems problem wearing a growth problem's clothes](https://pyrisconsulting.com/#faq-b8). The good news: systems problems are the most fixable kind, because they respond to deliberate work instead of luck.

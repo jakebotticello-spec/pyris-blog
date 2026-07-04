@@ -91,17 +91,11 @@ The output of Stage 1 is a map of the real work and — critically — the numbe
 An AI readiness assessment answers two questions: *is this business prepared to implement AI successfully,* and *[what do our key processes cost us today?](https://pyrisconsulting.com/#faq-a14-applied)* That second half — the baseline — is the step nearly every business skips, and skipping it is why they can never prove their AI worked. Here's the practitioner's version:
 
 1. **Inventory your core processes.** Same list as any operations audit: lead handling, sales, onboarding, delivery, communication, invoicing. Five to eight big rivers.
-
 2. **For each process, capture the baseline numbers.** Time per instance (how long does one proposal, one onboarding, one report actually take, end to end?). Volume (how many per week?). Touch count (how many people and handoffs?). Error and rework rate (how often does it come back?). These don't need to be laboratory-grade — they need to be *honest* and *written down.*
-
 3. **Document the current SOP for each process — even if it's ugly.** If the process lives in someone's head, this is the moment it comes out. This matters more than people realize, because your SOPs are what any AI agent will eventually be trained on or measured against. Garbage in, confident-sounding garbage out.
-
 4. **Score data readiness.** Where does each process's information live? One system, or scattered across email, spreadsheets, and a group text? AI can only work with what it can reach.
-
 5. **Score the team.** Who's eager, who's skeptical, who's quietly terrified? Adoption is a people problem wearing a technology costume.
-
 6. **Rank processes by AI opportunity.** High volume + high repetition + clean data + measurable baseline = top of the list. Anything you couldn't benchmark goes to the bottom — if you can't measure it now, you'll never know if AI improved it.
-
 7. **Seal the baseline.** Date it. Save it. This document is the single most valuable artifact of your entire AI journey, because in Stage 3 it becomes the yardstick. Without it, "is the AI working?" gets answered with vibes — and vibes always say yes for the first ninety days.
 
 **[Take our AI Readiness & Benchmark Assessment](https://pyrisconsulting.com/audit/ai-readiness)** — run the readiness check and seal your baseline with Cyris, our AI Operations Associate. The seven steps above, made live.
