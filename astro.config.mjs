@@ -69,6 +69,10 @@ function keystatiBaseFixPlugin() {
         // would see it. Disjoint from that rewrite (which matches /keystatic*,
         // not /blog/keystatic*) and from /blog/api/keystatic* (starts /blog/api).
         // dev-only: inside configureServer; prod uses @keystatic/astro's route.
+        // Tradeoff: this reserves /blog/keystatic* as an admin path IN DEV ONLY,
+        // so a blog post slugged 'keystatic' can't be previewed locally (it'd
+        // 302 to the admin). Latent — no such content exists — and prod is
+        // unaffected (there the admin is root /keystatic, the post /blog/keystatic).
         if (/^\/blog\/keystatic(?:[/?]|$)/.test(req.url ?? '')) {
           res.statusCode = 302;
           res.setHeader('Location', req.url.slice('/blog'.length));
