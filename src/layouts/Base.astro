@@ -1,5 +1,10 @@
 ---
-// Base.astro · v1.0 · S55
+// Base.astro · v1.1 · S57
+// S57: pin stable scriptSrc/endpoints on Analytics + SpeedInsights so the apex
+//   reverse-proxy can forward them (the default Vercel scriptSrc is a per-deploy
+//   hashed path that matches neither the /blog nor /_vercel apex proxy → 404→HTML).
+//   Paths must stay in lockstep with the two proxy blocks in the main repo's
+//   server/src/index.js (px-a → /_vercel/insights/*, px-s → /_vercel/speed-insights/*).
 // S55: wire Vercel Web Analytics + Speed Insights (Astro-native components,
 // rendered at end of <body> — clear of the OG/Twitter meta + anti-FOUC theme script).
 import '../styles/global.css';
@@ -292,8 +297,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       }
     </script>
 
-    <!-- Vercel Web Analytics + Speed Insights (client collection; dashboard toggles enabled) -->
-    <Analytics />
-    <SpeedInsights />
+    <!-- Vercel Web Analytics + Speed Insights — stable proxyable paths (S57).
+         scriptSrc/endpoints pinned so the apex reverse-proxy can forward them;
+         must match the px-a / px-s proxy blocks in main repo server/src/index.js. -->
+    <Analytics
+      scriptSrc="/px-a/script.js"
+      eventEndpoint="/px-a/event"
+      viewEndpoint="/px-a/view"
+    />
+    <SpeedInsights
+      scriptSrc="/px-s/script.js"
+      endpoint="/px-s/vitals"
+    />
   </body>
 </html>
