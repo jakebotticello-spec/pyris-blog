@@ -1,6 +1,11 @@
 ---
+// Base.astro · v1.0 · S55
+// S55: wire Vercel Web Analytics + Speed Insights (Astro-native components,
+// rendered at end of <body> — clear of the OG/Twitter meta + anti-FOUC theme script).
 import '../styles/global.css';
 import Masthead from '../components/Masthead.astro';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
   title: string;
@@ -286,5 +291,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         trailLoop();
       }
     </script>
+
+    <!-- Vercel Web Analytics + Speed Insights (client collection; dashboard toggles enabled) -->
+    <Analytics />
+    <SpeedInsights />
   </body>
 </html>
