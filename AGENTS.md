@@ -1,22 +1,35 @@
-## Development
+# AGENTS.md — pyris-blog
 
-When starting the dev server, use background mode:
+Guidance for any AI coding agent (Claude Code or otherwise) working in this repo. Pair with the universal layer (`@C:/claude-reference/active/JAKE-RULES.md`, `@C:/claude-reference/active/JAKE-STACK.md`) and the main-site canon (the Pyris Context + Forge, served via the wallaby-canon librarian). This file is the blog-repo-local orientation.
 
-```
-astro dev --background
-```
+## What this repo is
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+The Pyris blog — Astro 6 + Keystatic, deployed to Vercel, reverse-proxied to `pyrisconsulting.com/blog/*` by the main `pyris-consulting` Express app. Blog-only. The main site, the Cyris intake loop, and all canon live in the `pyris-consulting` repo and the canon librarian — not here.
 
-## Documentation
+## Ground rules (inherited from the universal layer)
 
-Full documentation: https://docs.astro.build
+- **Jake pushes every git commit by hand.** Never `git push`. Fetch-first, explicit-path `git add` per file, never `-am`, never `&&` chaining, separate lines.
+- **Plan-gate before building.** Present a consolidated plan, wait for Jake's explicit "go." Then execute the whole plan without per-edit prompting; surface deviations.
+- **Full files, never diffs**, for deliverables. Disk over memory — verify against live files before authoring.
+- **Do NOT author canon.** The main-site Context/Forge/handoffs are OC's to author and Jake's to land. In this repo, code and content are fair game after a plan-gate; canon is not.
+- **The gate is a LIVE-URL check, not build-green.** For anything touching a deploy boundary or runtime behavior, a green build proves nothing — load the deployed URL and click the actual thing.
 
-Consult these guides before working on related tasks:
+## Blog-specific invariants (do not violate)
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- **`slug` == filename** for every post; the exact slug set is enforced by `scripts/validate-posts.mjs` (`EXPECTED_SLUGS`, run as `prebuild`). Adding a post = add its slug there. **Slug renames are BANNED** (orphans the live URL, no redirect) — a real rename ships a `vercel.json` redirect in the same unit.
+- **`base: '/blog'` stays** in `astro.config.mjs`. The `postbuild` script (`scripts/post-build.mjs`) hand-maintains the Vercel output layout under `/blog/` — if a build fails at `postbuild`, suspect an `@astrojs/vercel` version bump first.
+- **FAQ shape is `{ q, a }`** — in `keystatic.config.ts`, `content.config.ts` (zod), the render + JSON-LD in `BlogPost.astro`, and every post's `faq:` frontmatter. Never `{ question, answer }` — Keystatic silently drops keys not in the schema, so a mismatched shape is a data-loss trap.
+- **Loose numbered lists are banned in post markdown** — blank-line-separated list items wrap their text in paragraph nodes that break Keystatic's editor model (white-screens on open). The `validate:posts` gate catches this.
+- **Nested emphasis (`**bold *italic***`) is a Keystatic round-trip mangle risk** — verify by editor round-trip if you touch such a line.
+- **Reverse cross-links to the main-site FAQ are apex-absolute** (`https://pyrisconsulting.com/#faq-*`), inline in post bodies — NOT in `faq:` frontmatter (that's the emitter's on-page FAQ surface, a different thing). Links to sibling posts are `/blog/{slug}/`.
+- **Keystatic storage is github mode** — saves auto-commit to `main` and auto-deploy. The Keystatic base-path dev-plugin in `astro.config.mjs` (`configureServer`) is DEV-ONLY and inert on prod; don't assume it carries prod routing.
+
+## Commands
+
+`npm run dev` · `npm run validate:posts` · `npm run build` (fires prebuild→validate, then astro build, then postbuild) · `npm run preview`. Node ≥ 22.18. Deploy command on Vercel MUST stay `npm run build` (bare `astro build` would skip the prebuild gate).
+
+## Harness note
+
+CC delete/rename-revert routes (`rm`, `Remove-Item`, `git clean`, rename-revert) are harness-denied — those cleanup steps are Jake's by hand. Don't route around it; surface the command for Jake to run.
+
+*S55 (7-4-26): replaced un-customized starter boilerplate with real repo orientation. Per JC#2 audit CMP-3.*
