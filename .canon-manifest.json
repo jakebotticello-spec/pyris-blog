@@ -1,0 +1,122 @@
+{
+  "manifest_version": 1,
+  "group": "pyris-blog",
+  "generated_by": "canon_filer v1.0",
+  "last_write_utc": "2026-07-15T18:57:11Z",
+  "files": {
+    ".claude/settings.local.json": {
+      "hash": "f544464698247e8c",
+      "desc": "Pyris blog project settings — allows code-review, jedi-council, restrictive deletions/git",
+      "bytes": 1061,
+      "described_utc": "2026-07-15T18:55:16Z",
+      "method": "brain"
+    },
+    ".vscode/extensions.json": {
+      "hash": "cc8f4bcdc3c31be5",
+      "desc": "VS Code recommended extensions config — suggests Astro language support for the blog project",
+      "bytes": 87,
+      "described_utc": "2026-07-15T18:55:21Z",
+      "method": "brain"
+    },
+    ".vscode/launch.json": {
+      "hash": "461accad2f8d7604",
+      "desc": "VS Code launch configuration — starts Astro dev server for blog development",
+      "bytes": 207,
+      "described_utc": "2026-07-15T18:55:27Z",
+      "method": "brain"
+    },
+    "AGENTS.md": {
+      "hash": "ea51f9827d99668b",
+      "desc": "Pyris blog Astro+Keystatic docs — ground rules, slug validation, Keystatic round-trip traps",
+      "bytes": 3956,
+      "described_utc": "2026-07-15T18:55:34Z",
+      "method": "brain"
+    },
+    "CLAUDE.md": {
+      "hash": "258e71559ecd267c",
+      "desc": "Astro blog site dev guide — Astro dev server setup and doc reference links",
+      "bytes": 874,
+      "described_utc": "2026-07-15T18:55:40Z",
+      "method": "brain"
+    },
+    "README.md": {
+      "hash": "e89dacc41ba2362c",
+      "desc": "Pyris Consulting blog — Astro 6 + Keystatic site deployed to Vercel",
+      "bytes": 3868,
+      "described_utc": "2026-07-15T18:55:53Z",
+      "method": "brain"
+    },
+    "build-specs/Pyris_Blog_Keystatic_Fix_and_FAQ_Emitter_Spec.md": {
+      "hash": "54e2541c9b80952c",
+      "desc": "Keystatic base-path fix and FAQ emitter spec — two gated project phases for Pyris blog",
+      "bytes": 13958,
+      "described_utc": "2026-07-15T18:56:01Z",
+      "method": "brain"
+    },
+    "build-specs/pyris_blog_faqs.md": {
+      "hash": "4f34c0b04390c9cf",
+      "desc": "FAQ library for Pyris blog articles—drives AI Overviews and featured snippets via JSON-LD markup",
+      "bytes": 26700,
+      "described_utc": "2026-07-15T18:56:09Z",
+      "method": "brain"
+    },
+    "package.json": {
+      "hash": "f19840ff0a867ad2",
+      "desc": "Astro static blog site with React, Keystatic CMS, and Vercel deployment.",
+      "bytes": 756,
+      "described_utc": "2026-07-15T18:56:14Z",
+      "method": "brain"
+    },
+    "src/content/posts/ai-automation-small-business-problems.md": {
+      "hash": "86741f1d0f6bdd01",
+      "desc": "Blog post guide — maps small-business pain to AI/automation solutions",
+      "bytes": 21592,
+      "described_utc": "2026-07-15T18:56:27Z",
+      "method": "brain"
+    },
+    "src/content/posts/ai-oversight-register-drift.md": {
+      "hash": "af485d28c1d8a1b1",
+      "desc": "Blog post on AI drift — two-page oversight register to catch agent degradation",
+      "bytes": 22182,
+      "described_utc": "2026-07-15T18:56:40Z",
+      "method": "brain"
+    },
+    "src/content/posts/build-log-1-cypher-auxiliary-brain.md": {
+      "hash": "3350002b79d0a696",
+      "desc": "Build log — Cypher institutional memory system architecture and design",
+      "bytes": 14524,
+      "described_utc": "2026-07-15T18:56:45Z",
+      "method": "brain"
+    },
+    "src/content/posts/how-to-implement-ai-in-small-business.md": {
+      "hash": "127e6b9bd1dbb6c0",
+      "desc": "Blog post — three-stage AI adoption framework (Measure, Cut, Build) for small business",
+      "bytes": 27897,
+      "described_utc": "2026-07-15T18:56:52Z",
+      "method": "brain"
+    },
+    "src/content/posts/how-to-scale-small-business-operations.md": {
+      "hash": "fa5d74e5af6519c4",
+      "desc": "Blog post on operational scaling — founder playbook for $40K–$50K revenue ceiling.",
+      "bytes": 37439,
+      "described_utc": "2026-07-15T18:56:59Z",
+      "method": "brain"
+    },
+    "src/content/posts/we-need-ai-what-you-actually-need.md": {
+      "hash": "ea78af4b87255b83",
+      "desc": "Blog post on workflow automation — diagnose the real problem before buying AI tools",
+      "bytes": 14177,
+      "described_utc": "2026-07-15T18:57:05Z",
+      "method": "brain"
+    },
+    "tsconfig.json": {
+      "hash": "b5b0a5b04a14cddd",
+      "desc": "TypeScript configuration extending Astro strict preset for the blog",
+      "bytes": 109,
+      "described_utc": "2026-07-15T18:57:11Z",
+      "method": "brain"
+    }
+  },
+  "pending": [],
+  "flagged": []
+}
