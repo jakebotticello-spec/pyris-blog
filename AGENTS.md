@@ -1,6 +1,6 @@
 # AGENTS.md — pyris-blog
 
-Guidance for any AI coding agent (Claude Code or otherwise) working in this repo. Pair with the universal layer (`@C:/claude-reference/active/JAKE-RULES.md`, `@C:/claude-reference/active/JAKE-STACK.md`) and the main-site canon (the Pyris Context + Forge, served via the wallaby-canon librarian). This file is the blog-repo-local orientation.
+Guidance for any AI coding agent (Claude Code or otherwise) working in this repo. Pair with the universal layer (`@C:/claude-reference/universal/JAKE-RULES.md`, `@C:/claude-reference/universal/JAKE-STACK.md`) and the main-site canon (the Pyris Context + Forge, served via the wallaby-canon librarian). This file is the blog-repo-local orientation.
 
 ## What this repo is
 
@@ -8,7 +8,7 @@ The Pyris blog — Astro 6 + Keystatic, deployed to Vercel, reverse-proxied to `
 
 ## Ground rules (inherited from the universal layer)
 
-- **Jake pushes every git commit by hand.** Never `git push`. Fetch-first, explicit-path `git add` per file, never `-am`, never `&&` chaining, separate lines.
+- **You MAY `git push`, but ONLY when Jake has given permission on a specific work track.** If it has not been discussed, do not assume you have it; commit and let Jake push. *(Corrected 9-5-26: this line read "Jake pushes every git commit by hand. Never `git push`." — push is now permission-gated, not prohibited.)* Fetch-first, explicit-path `git add` per file, never `-am`, never `&&` chaining, separate lines.
 - **Plan-gate before building.** Present a consolidated plan, wait for Jake's explicit "go." Then execute the whole plan without per-edit prompting; surface deviations.
 - **Full files, never diffs**, for deliverables. Disk over memory — verify against live files before authoring.
 - **Do NOT author canon.** The main-site Context/Forge/handoffs are OC's to author and Jake's to land. In this repo, code and content are fair game after a plan-gate; canon is not.
