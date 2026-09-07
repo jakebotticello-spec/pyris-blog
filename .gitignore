@@ -28,3 +28,10 @@ pnpm-debug.log*
 
 # secrets folder
 secret/
+# The_Repo_Standard.md §1 — verbatim in every repo (added by the §8 pass, 9-6-26)
+_scratch/
+trash/
+jc-reports/
+# legacy names; keep the lines so a stray recreation stays untracked
+scratch/
+poop/

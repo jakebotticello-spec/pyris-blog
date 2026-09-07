@@ -2,14 +2,16 @@
   "manifest_version": 1,
   "group": "pyris-blog",
   "generated_by": "canon_filer v1.0",
-  "last_write_utc": "2026-07-15T18:57:11Z",
+  "last_write_utc": "2026-09-07T16:50:14Z",
   "files": {
     ".claude/settings.local.json": {
-      "hash": "f544464698247e8c",
-      "desc": "Pyris blog project settings — allows code-review, jedi-council, restrictive deletions/git",
-      "bytes": 1061,
-      "described_utc": "2026-07-15T18:55:16Z",
-      "method": "brain"
+      "hash": "238e04954c615ba8",
+      "desc": "Local permission config — allowlists code-review tools, blocks destructive shell operations",
+      "bytes": 1175,
+      "described_utc": "2026-09-05T23:46:26Z",
+      "method": "brain",
+      "written_by": "filer v1.21, 09-05-26",
+      "verified": "filer v1.21, 09-05-26"
     },
     ".vscode/extensions.json": {
       "hash": "cc8f4bcdc3c31be5",
@@ -26,39 +28,49 @@
       "method": "brain"
     },
     "AGENTS.md": {
-      "hash": "ea51f9827d99668b",
-      "desc": "Pyris blog Astro+Keystatic docs — ground rules, slug validation, Keystatic round-trip traps",
-      "bytes": 3956,
-      "described_utc": "2026-07-15T18:55:34Z",
-      "method": "brain"
+      "hash": "e19772abeeba8e20",
+      "desc": "Pyris-blog agent orientation — ground rules, invariants, and commands for Claude Code",
+      "bytes": 4561,
+      "described_utc": "2026-09-07T16:50:14Z",
+      "method": "brain",
+      "written_by": "filer v1.23, 09-07-26",
+      "verified": "filer v1.23, 09-07-26"
     },
     "CLAUDE.md": {
-      "hash": "258e71559ecd267c",
-      "desc": "Astro blog site dev guide — Astro dev server setup and doc reference links",
-      "bytes": 874,
-      "described_utc": "2026-07-15T18:55:40Z",
-      "method": "brain"
+      "hash": "788991986f1ba0f8",
+      "desc": "Astro blog development guide — dev server, framework docs, and working-file drawer structure",
+      "bytes": 1250,
+      "described_utc": "2026-09-07T16:50:14Z",
+      "method": "brain",
+      "written_by": "filer v1.23, 09-07-26",
+      "verified": "filer v1.23, 09-07-26"
     },
     "README.md": {
       "hash": "e89dacc41ba2362c",
-      "desc": "Pyris Consulting blog — Astro 6 + Keystatic site deployed to Vercel",
+      "desc": "Pyris Consulting blog From the Forge — Astro and Keystatic publishing site",
       "bytes": 3868,
-      "described_utc": "2026-07-15T18:55:53Z",
-      "method": "brain"
+      "described_utc": "2026-09-07T16:43:22Z",
+      "method": "brain",
+      "written_by": "filer v1.23, 09-07-26",
+      "verified": "filer v1.23, 09-07-26"
     },
     "build-specs/Pyris_Blog_Keystatic_Fix_and_FAQ_Emitter_Spec.md": {
       "hash": "54e2541c9b80952c",
-      "desc": "Keystatic base-path fix and FAQ emitter spec — two gated project phases for Pyris blog",
+      "desc": "Pyris-blog build spec — Keystatic base-path fix and FAQ emitter",
       "bytes": 13958,
-      "described_utc": "2026-07-15T18:56:01Z",
-      "method": "brain"
+      "described_utc": "2026-09-07T16:43:22Z",
+      "method": "brain",
+      "written_by": "filer v1.23, 09-07-26",
+      "verified": "filer v1.23, 09-07-26"
     },
     "build-specs/pyris_blog_faqs.md": {
       "hash": "4f34c0b04390c9cf",
-      "desc": "FAQ library for Pyris blog articles—drives AI Overviews and featured snippets via JSON-LD markup",
+      "desc": "FAQ sections for From the Forge blog articles — optimize for AI Overviews and featured snippets",
       "bytes": 26700,
-      "described_utc": "2026-07-15T18:56:09Z",
-      "method": "brain"
+      "described_utc": "2026-09-07T16:43:22Z",
+      "method": "brain",
+      "written_by": "filer v1.23, 09-07-26",
+      "verified": "filer v1.23, 09-07-26"
     },
     "package.json": {
       "hash": "f19840ff0a867ad2",
@@ -115,6 +127,114 @@
       "bytes": 109,
       "described_utc": "2026-07-15T18:57:11Z",
       "method": "brain"
+    },
+    "astro.config.mjs": {
+      "hash": "8657296cde4bc49e",
+      "desc": "Astro config with Keystatic CMS — fixes routing and credential injection for dev",
+      "bytes": 9996,
+      "described_utc": "2026-08-02T02:02:09Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "keystatic.config.ts": {
+      "hash": "a838037e3edffc7f",
+      "desc": "Keystatic config for pyris-blog CMS — wires posts collection with .md files",
+      "bytes": 2404,
+      "described_utc": "2026-08-02T02:02:16Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "scripts/post-build.mjs": {
+      "hash": "2c29c5ee3b22bd49",
+      "desc": "Vercel post-build hook — reorganizes static assets into /blog subdir and patches routes",
+      "bytes": 2738,
+      "described_utc": "2026-08-02T02:02:26Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "scripts/validate-posts.mjs": {
+      "hash": "f44fa376cd2e0996",
+      "desc": "Pre-commit gate that validates all Keystatic blog posts parse correctly against doc-model",
+      "bytes": 3543,
+      "described_utc": "2026-08-02T02:02:33Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "src/components/Masthead.astro": {
+      "hash": "34f1e4da6284de39",
+      "desc": "Astro navigation component — renders site masthead with responsive dropdown menus",
+      "bytes": 3020,
+      "described_utc": "2026-08-02T02:02:43Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "src/content.config.ts": {
+      "hash": "9a9261577d3177fa",
+      "desc": "Astro content collection schema definition — validates blog posts with frontmatter fields and FAQ",
+      "bytes": 683,
+      "described_utc": "2026-08-02T02:02:55Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "src/layouts/Base.astro": {
+      "hash": "2772a967fea2b87a",
+      "desc": "Base layout for Astro blog — renders HTML shell, Analytics, mode toggle, canvas animations",
+      "bytes": 14704,
+      "described_utc": "2026-08-02T02:03:06Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "src/layouts/BlogPost.astro": {
+      "hash": "e97cf467cd40af5d",
+      "desc": "BlogPost layout — renders blog articles with schema.org metadata and optional FAQ",
+      "bytes": 2567,
+      "described_utc": "2026-08-02T02:03:13Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "src/pages/[slug].astro": {
+      "hash": "f67eaf17d327e68e",
+      "desc": "Dynamic blog post page — renders individual posts from content collection",
+      "bytes": 559,
+      "described_utc": "2026-08-02T02:03:23Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "src/pages/index.astro": {
+      "hash": "4fd5f76c4583feeb",
+      "desc": "Astro blog index page — displays sorted posts grid with metadata and descriptions",
+      "bytes": 1769,
+      "described_utc": "2026-08-02T02:03:29Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "src/styles/global.css": {
+      "hash": "86fb35871aa9a3e3",
+      "desc": "Global styles for Astro blog — BlueApp.css v9.4 tokens ported",
+      "bytes": 31192,
+      "described_utc": "2026-08-02T02:03:39Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
+    },
+    "src/utils/icons.ts": {
+      "hash": "8fbe9a737ca755f2",
+      "desc": "Icon map — maps semantic names to inline SVG strings for UI use",
+      "bytes": 4785,
+      "described_utc": "2026-08-02T02:03:46Z",
+      "method": "brain",
+      "written_by": "filer v1.9, 08-01-26",
+      "verified": "filer v1.9, 08-01-26"
     }
   },
   "pending": [],

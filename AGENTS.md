@@ -33,3 +33,10 @@ The Pyris blog — Astro 6 + Keystatic, deployed to Vercel, reverse-proxied to `
 CC delete/rename-revert routes (`rm`, `Remove-Item`, `git clean`, rename-revert) are harness-denied — those cleanup steps are Jake's by hand. Don't route around it; surface the command for Jake to run.
 
 *S55 (7-4-26): replaced un-customized starter boilerplate with real repo orientation. Per JC#2 audit CMP-3.*
+
+## Drawers (The_Repo_Standard.md §1)
+
+Working files go in `_scratch/`; junk an agent would delete goes in `trash/` (CC cannot `rm`; Jake empties
+it). Both are gitignored, never served and never described. Canon lives in `canon/`; a closed phase moves
+whole to `canon/_archive/<arc>/`. Do not invent a second scratch drawer under any name. *(Added by the §8
+pass, 9-6-26.)*

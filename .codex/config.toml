@@ -1,0 +1,43 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+#
+# Codex CLI config for the PYRIS BLOG (c:\projects\personal\pyriscode\code\blog) repo.
+# Codex uses config.toml, NOT settings.local.json.
+#
+# WHERE THIS GOES:  <repo-root>/.codex/config.toml
+#
+# Precedence: CLI flags > profile > project .codex/config.toml > ~/.codex > defaults.
+#
+# Created 2026-08-19 (CCF S70 SQ3, Codex write-access widen). Codex runs at
+# Claude Code's boundary here: full read/edit inside the workspace. The gates
+# live globally in ~/.codex/rules/default.rules — file deletion PROMPTS. This
+# repo carries no local .codex/rules/ and does not need one; the global floor
+# covers it.
+#
+# 2026-09-07: corrected — `git push` is NOT forbidden. The rules floor sets it
+# to `allow`; Codex and Claude Code carry the same push authority, gated by a
+# permission Jake gives on a specific work track (AGENTS.md, corrected 9-5-26).
+# No grant discussed means Jake lands it. The path above is the post-move root
+# (the tree moved from c:\pyriscode on 9-6-26).
+#
+# "on-request": auto-runs reads/edits/scratch; PAUSES before mutating/external
+# commands. Do NOT set "never" with network on — a push would slip through
+# unprompted.
+approval_policy = "on-request"
+
+# "workspace-write": read + edit + run scratch/dev-servers inside this repo
+# without prompts; cannot write outside the workspace.
+sandbox_mode = "workspace-write"
+
+# Network is a separate axis, off by default under workspace-write. On here for
+# installs / test runs / gh.
+[sandbox_workspace_write]
+network_access = true
+
+[windows]
+sandbox = "elevated"
+
+# --- notes ---
+# * Verify in the TUI: `codex` in the repo -> /status -> confirm
+#   approval=on-request, sandbox=workspace-write, network=enabled.
+# * A reconnect can reset approval_policy silently; /status catches it.
+# * /permissions opens a live picker to change mode without editing this file.
