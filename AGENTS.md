@@ -1,6 +1,6 @@
 # AGENTS.md — pyris-blog
 
-Guidance for any AI coding agent (Claude Code or otherwise) working in this repo. Pair with the universal layer (`@C:/claude-reference/universal/JAKE-RULES.md`, `@C:/claude-reference/universal/JAKE-STACK.md`) and the main-site canon (the Pyris Context + Forge, served via the wallaby-canon librarian). This file is the blog-repo-local orientation.
+Guidance for any AI coding agent (Claude Code or otherwise) working in this repo. Pair with the universal layer (`@c:/projects/harness/claude-reference/universal/JAKE-RULES.md`, `@c:/projects/harness/claude-reference/universal/JAKE-STACK.md`) and the main-site canon (the Pyris Context + Forge, served via the wallaby-canon librarian). This file is the blog-repo-local orientation.
 
 ## What this repo is
 
