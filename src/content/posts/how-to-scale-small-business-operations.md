@@ -1,12 +1,9 @@
 ---
-title: >-
-  How to Scale Small Business Operations: From Operational Chaos to Scalable
-  Systems
+title: 'How to Scale Small Business Operations: A 12-Question Checklist'
 slug: how-to-scale-small-business-operations
 description: >-
-  How to scale small business operations the right way: systematize first, then
-  build the tech. A practitioner's guide for founders stuck at the
-  $40K–$50K/month ceiling.
+  Twelve yes/no questions to test if your operations are ready to scale, plus
+  seven signs you have outgrown your systems. Audit, then design, then build.
 date: 2026-06-04
 icon: assignment_turned_in
 faq:
@@ -43,22 +40,21 @@ faq:
       architect?
     a: >
       A fractional COO is rented executive management — a senior operator who
-      runs your operations part-time, which means the operating system is
-      still a person, and it leaves when they leave. An operations architect
-      designs and builds the system itself and hands you back a business that
-      runs independent of any one person. Plain version: a fractional COO runs
-      your operations; an operations architect builds operations that run
-      themselves.
+      runs your operations part-time, which means the operating system is still
+      a person, and it leaves when they leave. An operations architect designs
+      and builds the system itself and hands you back a business that runs
+      independent of any one person. Plain version: a fractional COO runs your
+      operations; an operations architect builds operations that run themselves.
   - q: When should I hire a fractional COO vs. build systems?
     a: >
-      Hire a fractional COO after the foundational systems exist — when
-      systems are already mature and leadership bandwidth is the real
-      constraint, or you're navigating a complex transition that needs executive
-      judgment. Build systems when the founder is the bottleneck, processes live
-      in heads, the tech stack is fragmented, and new hires don't become
-      productive within thirty days. That's the profile of the ceiling business,
-      and it's where building pays off. Buy ongoing management only for problems
-      that genuinely require ongoing judgment.
+      Hire a fractional COO after the foundational systems exist — when systems
+      are already mature and leadership bandwidth is the real constraint, or
+      you're navigating a complex transition that needs executive judgment.
+      Build systems when the founder is the bottleneck, processes live in heads,
+      the tech stack is fragmented, and new hires don't become productive within
+      thirty days. That's the profile of the ceiling business, and it's where
+      building pays off. Buy ongoing management only for problems that genuinely
+      require ongoing judgment.
   - q: How do I map my business processes before buying software?
     a: >
       You need three hours, a wall, and a commitment to mapping what actually
@@ -76,9 +72,9 @@ faq:
       the fix isn't "use fewer tools": QuickBooks data across 557,000 businesses
       found firms using eight or more integrated tools reported productivity
       gains at nearly double the rate of those using two or fewer. The
-      difference is one word — integration. A system is tools plus the
-      designed process that connects them. The pile that makes things worse is
-      the one assembled before the process existed.
+      difference is one word — integration. A system is tools plus the designed
+      process that connects them. The pile that makes things worse is the one
+      assembled before the process existed.
   - q: What is the operational maturity ladder?
     a: >
       It's the four rungs every small business sits on: Chaos (processes live in
